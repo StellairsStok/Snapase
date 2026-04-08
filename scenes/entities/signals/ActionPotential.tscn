@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://action_potential"]
+
+[ext_resource type="Script" path="res://scripts/entities/ActionPotential.gd" id="1_ap"]
+
+[sub_resource type="Gradient" id="Gradient_ap"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 0.88, 0.2, 1, 1, 0.88, 0.2, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ap"]
+gradient = SubResource("Gradient_ap")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+width = 64
+height = 64
+
+[node name="ActionPotential" type="Node2D"]
+script = ExtResource("1_ap")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+texture = SubResource("GradientTexture2D_ap")
+color = Color(1, 0.88, 0.2, 1)
+energy = 3.0
+texture_scale = 0.3
