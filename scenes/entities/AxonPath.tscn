@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://axon_path"]
+
+[ext_resource type="Script" path="res://scripts/entities/AxonPath.gd" id="1_axon"]
+
+[node name="AxonPath" type="Line2D"]
+script = ExtResource("1_axon")

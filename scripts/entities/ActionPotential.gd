@@ -1,7 +1,7 @@
 class_name ActionPotential
 extends Node2D
 
-## The glowing signal that travels along axon paths.
+## The glowing signal particle that travels along axon paths.
 ## Speed is modulated by dopamine concentration.
 
 signal reached_target(potential: ActionPotential)
@@ -14,13 +14,22 @@ var _path: PackedVector2Array = PackedVector2Array()
 var _current_index: int = 0
 var _target_node: NeuralNode = null
 
+@onready var _glow: PointLight2D = get_node_or_null("PointLight2D") as PointLight2D
+
 
 func initialize(path: PackedVector2Array, target: NeuralNode) -> void:
 	_path = path
 	_target_node = target
 	if _path.size() > 0:
-		global_position = _path[0]
+		position = _path[0]
 		_current_index = 0
+
+
+func _draw() -> void:
+	# Bright amber core
+	draw_circle(Vector2.ZERO, 6.0, Color(1.0, 0.92, 0.3, 1.0))
+	# Soft glow halo
+	draw_circle(Vector2.ZERO, 14.0, Color(1.0, 0.78, 0.1, 0.28))
 
 
 func _process(delta: float) -> void:
@@ -42,7 +51,7 @@ func _process(delta: float) -> void:
 
 
 func _arrive() -> void:
-	if _target_node:
+	if is_instance_valid(_target_node):
 		_target_node.receive_charge(charge_payload)
 	reached_target.emit(self)
 	queue_free()
